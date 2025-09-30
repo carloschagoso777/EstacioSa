@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="logo.png" type="image/x-icon">
   <title>Landing Page</title>
-  
+
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
   <style>
     body {
@@ -174,9 +176,84 @@
         width: 100%;
       }
     }
+    /* Dessa linha pra baixo que adicionei os estilos */
+    #menuicon {
+      margin: 20px;
+      margin-top: 10px;
+      border: none;
+      cursor: pointer;
+      background-color: transparent;
+      position: relative;
+      z-index: 1001;
+    }
+
+    #navbar {
+      height: 50px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: transparent;
+      z-index: 1001;
+    }
+
+    #sidebar {
+      position: fixed;
+      top: 0;
+      left: -400px;
+      width: 300px;
+      height: 100%;
+      background-color: #f1e8ce;
+      color: white;
+      padding: 20px;
+      transition: left 0.3s ease;
+      z-index: 1000;
+    }
+
+    #sidebar.active {
+      left: 0;
+    }
+
+    #sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    #sidebar li {
+      margin: 20px 0;
+    }
+
+    #sidebar a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    #sidebar a:hover {
+      color: #4CAF50;
+    }
   </style>
 </head>
+
 <body>
+  <!-- header -->
+  <header id="navbar">
+    <button id="menuicon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+        class="remixicon mui-hixc8d">
+        <path d="M3 4H21V6H3V4ZM3 11H21V13H3V11ZM3 18H21V20H3V18Z"></path>
+      </svg>
+    </button>
+  </header>
+  <!-- barra lateral -->
+  <div id="sidebar">
+    <h2>Menu</h2>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
   <div class="hero">
     <div class="overlay"></div>
     <div class="conteudo">
@@ -201,7 +278,7 @@
   </div>
 
   <script>
-    document.getElementById("cadastroForm").addEventListener("submit", function(event) {
+    document.getElementById("cadastroForm").addEventListener("submit", function (event) {
       event.preventDefault(); // impede o envio padrão
       document.getElementById("formulario").innerHTML = `
         <h2 style="color:#203448; font-family: 'Playfair Display', serif;">
@@ -209,7 +286,23 @@
         </h2>
       `;
     });
+
+    // recebe os elementos
+    const menuIcon = document.getElementById('menuicon');
+    const sidebar = document.getElementById('sidebar');
+
+    // abrir a barra lateral
+    menuIcon.addEventListener('click', function () {
+      sidebar.classList.toggle('active');
+    });
+
+    // fechar a barra lateral, clicando na página
+    document.addEventListener('click', function (event) {
+      if (!sidebar.contains(event.target) && !menuIcon.contains(event.target)) {
+        sidebar.classList.remove('active');
+      }
+    });
   </script>
 </body>
-</html>
 
+</html>
