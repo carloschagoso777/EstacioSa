@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="images/logo.png" type="image/x-icon">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body class="barra-lateral-oculta">
+
+  <div class="barra-lateral oculta">
+
+    <button class="botao-alternar-menu" onclick="alternarBarraLateral()">
+      <i class="bi bi-list"></i>
+    </button>
+
+    <ul class="menu">
+      <li><a href="#" onclick="mostrarSecao('home')"><i class="bi bi-house-door"></i> Home</a></li>
+      <li><a href="#" onclick="mostrarSecao('cursos')"><i class="bi bi-book"></i> Meus Cursos</a></li>
+      <li><a href="#" onclick="mostrarSecao('notas')"><i class="bi bi-journal-text"></i> Notas</a></li>
+      <li><a href="#" onclick="mostrarSecao('calendario')"><i class="bi bi-calendar"></i> Calendário</a></li>
+      <li><a href="#" onclick="mostrarSecao('biblioteca')"><i class="bi bi-collection"></i> Biblioteca</a></li>
+    </ul>
+  </div>
+
+  <header class="cabecalho-principal">
+    <div class="conteudo-cabecalho">
+
+      <div class="secao-esquerda">
+        <div class="texto-cabecalho">
+          <span style="font-weight: bold; font-size: 1.5rem; color: #203448;">Estácio</span>
+          <span style="font-size: 1rem; color: #203448; margin-left: 10px;">Página do aluno</span>
+        </div>
+      </div>
+
+      <div class="secao-direita">
+
+        <div class="perfil-usuario" onclick="alternarMenuSuspenso()">
+          <i class="bi bi-person-circle" style="font-size: 2rem; color: #203448;"></i>
+          <span style="color: #203448; margin-left: 8px;">Jhon Doe</span>
+          <i class="bi bi-chevron-down" style="color: #203448; margin-left: 5px;"></i>
+        </div>
+
+        <div id="menuSuspenso" style="display: none; position: absolute; top: 60px; right: 
+  20px; background: white; border: 1px solid #ccc; border-radius: 8px; padding: 
+  10px;">
+          <a href="dashboard.html" style="display: block; padding: 10px; color: #203448; 
+  text-decoration: none;">Dashboard</a>
+          <a href="index.html" style="display: block; padding: 10px; color: #203448; 
+  text-decoration: none;">Sair</a>
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+  <h1>Bem vindo, Aluno(a)!</h1>
+
+  <div class="container-cartoes">
+    <div class="cartao">
+      <h2>Cursos Ativos</h2>
+      <p class="numero-grande">3</p>
+    </div>
+    <div class="cartao">
+      <h2>Média Geral</h2>
+      <p class="numero-grande">8.5</p>
+    </div>
+    <div class="cartao">
+      <h2>Faltas</h2>
+      <p class="numero-grande">2</p>
+    </div>
+    <div class="cartao">
+      <h2>Próxima Prova</h2>
+      <p class="numero-grande">5 dias</p>
+    </div>
+  </div>
+
+  <h2 id="titulo-disciplinas" style="text-align: center; margin-top: 50px; color: #203448;">Minhas Disciplinas</h2>
+
+  <div class="container-disciplinas">
+    <div class="cartao-disciplina">
+      <h3>Programação Web</h3>
+      <p><strong>Professor:</strong> Dr. Silva</p>
+      <p><strong>Horário:</strong> Seg/Qua 14h-16h</p>
+      <p><strong>Sala:</strong> Lab 201</p>
+      <p class="nota">Nota: 9.0</p>
+    </div>
+
+    <div class="cartao-disciplina">
+      <h3>Banco de Dados</h3>
+      <p><strong>Professor:</strong> Profa. Santos</p>
+      <p><strong>Horário:</strong> Ter/Qui 10h-12h</p>
+      <p><strong>Sala:</strong> 305</p>
+      <p class="nota">Nota: 8.5</p>
+    </div>
+
+    <div class="cartao-disciplina">
+      <h3>Engenharia de Software</h3>
+      <p><strong>Professor:</strong> Dr. Oliveira</p>
+      <p><strong>Horário:</strong> Sex 8h-12h</p>
+      <p><strong>Sala:</strong> 102</p>
+      <p class="nota">Nota: 7.8</p>
+    </div>
+  </div>
+
+  <!-- Seção Meus Cursos (oculta por padrão) -->
+  <div id="secao-cursos" class="secao-conteudo" style="display: none;">
+    <h2 style="text-align: center; margin-top: 50px; color: #203448;">Meus Cursos</h2>
+    <div class="container-disciplinas">
+      <div class="cartao-disciplina">
+        <h3>Curso 1</h3>
+        <p>Descrição do curso aqui.</p>
+      </div>
+      <div class="cartao-disciplina">
+        <h3>Curso 2</h3>
+        <p>Descrição do curso aqui.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seção Notas -->
+  <div id="secao-notas" class="secao-conteudo" style="display: none;">
+    <h2 style="text-align: center; margin-top: 50px; color: #203448;">Minhas Notas</h2>
+    <p style="text-align: center; color: #666;">Conteúdo de notas aqui.</p>
+  </div>
+
+  <!-- Seção Calendário -->
+  <div id="secao-calendario" class="secao-conteudo" style="display: none;">
+    <h2 style="text-align: center; margin-top: 50px; color: #203448;">Calendário</h2>
+    <p style="text-align: center; color: #666;">Calendário acadêmico aqui.</p>
+  </div>
+
+  <!-- Seção Biblioteca -->
+  <div id="secao-biblioteca" class="secao-conteudo" style="display: none;">
+    <h2 style="text-align: center; margin-top: 50px; color: #203448;">Biblioteca</h2>
+    <p style="text-align: center; color: #666;">Acervo da biblioteca aqui.</p>
+  </div>
+</body>
+
+<script>
+  // função barra retrátil
+  function alternarBarraLateral() {
+    document.querySelector('.barra-lateral').classList.toggle('oculta');
+    document.body.classList.toggle('barra-lateral-oculta');
+  }
+
+  // função botão perfil
+  function alternarMenuSuspenso() {
+    const menuSuspenso = document.getElementById('menuSuspenso');
+    if (menuSuspenso.style.display == 'none') {
+      menuSuspenso.style.display = 'block';
+    } else {
+      menuSuspenso.style.display = 'none';
+    }
+  }
+
+  // função mostrar seções do menu
+  function mostrarSecao(secao) {
+    const lista = document.querySelectorAll('.secao-conteudo');
+
+    // esconde todas as seções
+    lista.forEach(function (elemento) {
+      elemento.style.display = 'none';
+    });
+
+    // se clicou em Home, mostra o conteúdo inicial
+    if (secao === 'home') {
+      document.querySelector('h1').style.display = 'block';
+      document.querySelector('.container-cartoes').style.display = 'flex';
+      document.getElementById('titulo-disciplinas').style.display = 'block';
+      document.querySelector('.container-disciplinas').style.display = 'flex';
+    } else {
+      // esconde o conteúdo inicial (home)
+      document.querySelector('h1').style.display = 'none';
+      document.querySelector('.container-cartoes').style.display = 'none';
+      document.getElementById('titulo-disciplinas').style.display = 'none';
+      document.querySelector('.container-disciplinas').style.display = 'none';
+
+      // mostra a seção clicada
+      document.getElementById('secao-' + secao).style.display = 'block';
+    }
+  }
+</script>
+
+</html>
